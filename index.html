@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+.booking-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 420px; 
+            border-radius: 12px;
+            padding: 22px 25px;
+            box-shadow: 0 8px 24px rgba(44, 62, 80, 0.06);
+            box-sizing: border-box;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .booking-header h2 {
+            color: #1a3a4b;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            margin-top: 0;
+        }
+
+        .booking-header p {
+            color: #7f8c8d;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .form-section {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            display: block;
+            color: #1a3a4b;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+
+        .form-grid {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-grid .form-section {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .field {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #e0dcd3;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #2c3e50;
+            background-color: #faf9f6;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            margin-bottom: 8px;
+        }
+
+        .form-section .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field:focus {
+            border-color: #1a3a4b;
+            background-color: #ffffff;
+        }
+
+        .compact-box {
+            display: flex;
+            justify-content: space-between;
+            background-color: #faf9f6;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #e0dcd3;
+            height: 36px; 
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .radio-label, .checkbox-label {
+            font-size: 12px;
+            color: #4a5568;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background-color: #faf9f6;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e0dcd3;
+        }
+
+        textarea.field {
+            height: 50px;
+            resize: none;
+            margin-bottom: 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-book {
+            background-color: #1a3a4b;
+            color: #ffffff;
+        }
+
+        .btn-book:hover {
+            background-color: #244f66;
+        }
+
+        .btn-reset {
+            background-color: #e0dcd3;
+            color: #5a6578;
+        }
+
+        .btn-reset:hover {
+            background-color: #d1cbc0;
+            color: #1a3a4b;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <div class="booking-header">
+            <h2>Explore The World</h2>
+            <p>Заповніть форму, щоб забронювати подорож своєї мрії</p>
+        </div>
+
+        <form>
+            
+            <div class="form-section">
+                <label class="section-title">Особисті дані</label>
+                <input type="text" class="field" placeholder="Full name" required>
+                <input type="email" class="field" placeholder="Email" required>
+                <input type="tel" class="field" placeholder="Phone number" required>
+            </div>
+
+            <div class="form-section">
+                <label for="destination" class="section-title">Напрямок подорожі</label>
+                <select id="destination" class="field" required>
+                    <option value="" disabled selected hidden>Оберіть місто...</option>
+                    <option value="paris">Paris</option>
+                    <option value="rome">Rome</option>
+                    <option value="tokyo">Tokyo</option>
+                    <option value="new-york">New York</option>
+                    <option value="barcelona">Barcelona</option>
+                </select>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-section">
+                    <label class="section-title">Departure date</label>
+                    <input type="date" class="field" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Return date</label>
+                    <input type="date" class="field" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label class="section-title">Тип проживання</label>
+                <div class="compact-box">
+                    <label class="radio-label"><input type="radio" name="accommodation" value="hotel" checked> Hotel</label>
+                    <label class="radio-label"><input type="radio" name="accommodation" value="apartment"> Apartment</label>
+                    <label class="radio-label"><input type="radio" name="accommodation" value="hostel"> Hostel</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label class="section-title">Додаткові послуги</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-label"><input type="checkbox"> Breakfast</label>
+                    <label class="checkbox-label"><input type="checkbox"> Airport transfer</label>
+                    <label class="checkbox-label"><input type="checkbox"> Excursion guide</label>
+                    <label class="checkbox-label"><input type="checkbox"> Travel insurance</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label for="comments" class="section-title">Special requests</label>
+                <textarea id="comments" class="field" placeholder="Ваші побажання щодо кімнати, харчування чи перельоту..."></textarea>
+            </div>
+
+            <div class="form-section">
+                <label class="section-title">Спосіб оплати</label>
+                <div class="compact-box">
+                    <label class="radio-label"><input type="radio" name="payment" value="card" checked> Card</label>
+                    <label class="radio-label"><input type="radio" name="payment" value="cash"> Cash</label>
+                    <label class="radio-label"><input type="radio" name="payment" value="paypal"> PayPal</label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-book">Book now</button>
+                <button type="reset" class="btn btn-reset">Reset</button>
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>
